@@ -54,7 +54,7 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: #9357e8;
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
@@ -119,11 +119,666 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    /* font-family: var(--font-family-title, "Plus Jakarta Sans"); */
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground h-screen;
+    font-family: Arial, Helvetica, sans-serif;
   }
   html {
     @apply font-sans;
   }
+}
+
+.bgNotFound {
+  align-items: center;
+  background:
+    radial-gradient(
+      1200px 800px at 20% 10%,
+      rgba(158, 74, 251, 0.18),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 600px at 80% 20%,
+      rgba(242, 27, 145, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      900px 600px at 50% 90%,
+      rgba(89, 190, 254, 0.16),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #f7f7f9, #f1f1f1);
+  display: flex;
+  justify-content: center;
+  height: 100%;
+}
+
+.notFoundCard {
+  @apply flex max-w-xl;
+}
+
+.navbar {
+  @apply fixed top-0 left-0 right-0 bg-[#11111e] z-10 h-[5.2rem] flex items-center justify-between px-10;
+}
+
+.navbar-left {
+  @apply gap-5 flex items-center;
+}
+.navbar-right {
+  @apply gap-4 flex items-center;
+}
+
+.navbar-left .navbarSearch {
+  @apply md:flex rounded-full items-center border p-3 hidden md:visible gap-4 text-white;
+}
+
+.navbar-left .navbarSearch input {
+  @apply border-r focus:outline-0;
+  width: 10rem;
+  transition: width 0.3s;
+}
+
+.navbar-left .navbarSearch .expand {
+  width: 20rem;
+}
+
+.navbar-right {
+  @apply flex text-white;
+}
+
+.navbar-right .buttons {
+  @apply sm:flex gap-x-2 hidden sm:visible;
+}
+
+.navbar-right .pointsBadge {
+  align-items: center;
+  color: #fff;
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.navbar-right .pointsBadge svg {
+  color: #ff3aaa;
+}
+
+.navbar-right .loggedInRoutes {
+  @apply flex items-center gap-4;
+}
+
+.navbar-right .notificationBtn {
+  color: #fff;
+}
+
+.accountAvatarTrigger {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  height: 3rem;
+  justify-content: center;
+  overflow: hidden;
+  width: 3rem;
+}
+
+.accountAvatarImage {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.accountAvatarFallback {
+  align-items: center;
+  background: #a15bdc;
+  color: #fff;
+  display: flex;
+  font-size: 1.4rem;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.accountMenuContent {
+  background: #11111e;
+  border: 1px solid #1b1f42;
+  border-radius: 1.5rem;
+  color: #f5f6fc;
+  min-width: 25rem;
+  padding: 1.5rem;
+}
+
+.accountMenuHeader {
+  padding: 0;
+}
+
+.accountMenuCover {
+  overflow: hidden;
+  position: relative;
+}
+
+.accountMenuIdentity {
+  align-items: center;
+  display: flex;
+  gap: 0.9rem;
+  padding: 0 0.25rem;
+  position: relative;
+  z-index: 1;
+}
+.accountMenuIdentity p {
+  font-size: 1rem !important;
+  font-weight: 500;
+}
+
+.accountAvatarSmall {
+  align-items: center;
+  background: #a15bdc;
+  border-radius: 50%;
+  color: #fff;
+  /* font-size: 1.35rem; */
+  height: 3rem;
+  justify-content: center;
+  width: 3rem;
+}
+
+.accountAvatarSmallImage {
+  border: 3px solid #11111e;
+  border-radius: 999px;
+  height: 4rem;
+  object-fit: cover;
+  width: 4rem;
+}
+
+.accountMenuIdentity p {
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.accountMenuSeparator {
+  background: #2a2e52;
+  margin: 1rem 0;
+}
+
+.accountMenuItem {
+  border-radius: 0.8rem;
+  color: #f5f6fc;
+  cursor: pointer;
+  font-size: 1.2rem;
+  gap: 0.85rem;
+  padding: 0.75rem 0.6rem;
+}
+
+.accountMenuItem a {
+  align-items: center;
+  display: flex;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+.accountMenuItem:hover,
+.accountMenuItem:focus-visible {
+  background: #171a3b;
+  color: #fff;
+}
+
+.footer {
+  @apply bg-[#EAEAF1] flex flex-col px-6 md:px-12 pt-20 pb-10 gap-14;
+}
+
+.footer .footer-top {
+  @apply flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between;
+}
+
+.footer .footer-top .footer-brand {
+  @apply max-w-sm text-[#6f6f7d] text-sm leading-6;
+}
+
+.footer .footer-top .footer-links {
+  @apply flex items-center justify-start lg:justify-end w-full gap-4 flex-wrap text-[#6f6f7d];
+}
+
+.footer .footer-top .footer-actions {
+  @apply flex flex-col gap-5;
+}
+
+.footer .footer-socials {
+  @apply flex items-center justify-end gap-4 pb-10 border-b border-[#d9d9e2];
+}
+
+.footer .social-link {
+  @apply h-14 w-14 rounded-full bg-white flex items-center justify-center text-black transition-all;
+}
+
+.footer .social-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.footer .footer-bottom {
+  @apply flex flex-col lg:flex-row items-center justify-between gap-4 pt-10 text-[#8a8a95] text-sm;
+}
+
+.footer .policy-link {
+  @apply transition-colors;
+}
+
+.footer .policy-link:hover {
+  color: #6f6f7d;
+}
+
+.footer .dev-credit {
+  @apply text-[#61616d] lowercase;
+}
+
+.footer .dev-credit span {
+  @apply font-bold not-italic;
+}
+
+.billing-toggle {
+  display: flex;
+  background: #e2d2f9;
+  border-radius: 5rem;
+  gap: 0.4rem;
+  margin: 0 auto;
+  width: fit-content;
+}
+
+.billing-toggle .pill {
+  background: transparent;
+  border: 0;
+  border-radius: 5rem;
+  color: #4a1494;
+  cursor: pointer;
+  font-weight: 00;
+  padding: 1rem 2rem;
+  transition: background 0.15s ease;
+}
+.billing-toggle .pill.active {
+  background: #330e67;
+  color: #fff;
+}
+
+.loginform {
+  @apply w-full gap-y-2 flex flex-col;
+}
+
+.login-switch-button {
+  color: #8643e5;
+  /* font-size: 1rem; */
+  font-weight: 700;
+  padding-left: 0.2rem;
+}
+.loginform label {
+  @apply font-bold;
+}
+.loginform input {
+  @apply w-full  focus:outline-0 p-4 rounded-full border;
+}
+
+.chatToggle {
+  @apply fixed bottom-12 left-4 h-12 w-12 rounded-xl p-0 flex items-center justify-center cursor-pointer z-20;
+}
+
+.chatModal {
+  background: #ececec;
+  border: 1px solid #d7d7d7;
+  border-radius: 1rem;
+  bottom: 5.8rem;
+  box-shadow: 0 16px 32px rgba(10, 14, 32, 0.2);
+  height: min(44rem, calc(100vh - 8rem));
+  left: 1.25rem;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  transform: translateY(2rem) scale(0.95);
+  transition: all 0.2s ease;
+  width: min(30rem, calc(100vw - 2rem));
+  z-index: 20;
+}
+
+.chatModal.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.chatInboxView {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  height: 100%;
+  overflow-y: auto;
+  padding: 0.7rem;
+}
+
+.chatCard {
+  background: #f2f2f2;
+  border: 1px solid #e2e2e2;
+  border-radius: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.8rem;
+}
+
+.chatCard h2,
+.chatCard h3 {
+  color: #111320;
+  font-weight: 700;
+}
+
+.chatCard h2 {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.chatCard h3 {
+  font-size: 1.3rem;
+}
+
+.chatCard p {
+  color: #6a6b74;
+  font-size: 0.95rem;
+}
+
+.chatBrand {
+  align-items: center;
+  background: #cbe46f;
+  border-radius: 0.7rem;
+  color: #7a51db;
+  display: inline-flex;
+  font-size: 1rem;
+  font-weight: 800;
+  height: 2.75rem;
+  justify-content: center;
+  width: 2.75rem;
+}
+
+.conversationItem {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.conversationAvatar {
+  align-items: center;
+  background: #9bb4a7;
+  border-radius: 999px;
+  color: #fff;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-weight: 700;
+  height: 2.4rem;
+  justify-content: center;
+  width: 2.4rem;
+}
+
+.conversationMeta {
+  min-width: 0;
+}
+
+.conversationMeta p {
+  color: #131524;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversationMeta span {
+  align-items: center;
+  color: #82828a;
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.chatLinkBtn {
+  color: #794fe0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.chatAwayText {
+  color: #202231;
+  font-size: 1.1rem;
+}
+
+.chatSearchWrap {
+  border: 1px solid #dedee1;
+  border-radius: 0.55rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  overflow: hidden;
+}
+
+.chatSearchWrap input {
+  background: #fff;
+  border: 0;
+  color: #444;
+  font-size: 1rem;
+  padding: 0.75rem 0.9rem;
+}
+
+.chatSearchWrap input:focus {
+  outline: none;
+}
+
+.chatSearchWrap button {
+  align-items: center;
+  background: #8253ea;
+  color: #fff;
+  display: inline-flex;
+  justify-content: center;
+  width: 3.4rem;
+}
+
+.chatRowBtn {
+  align-items: center;
+  border: 1px solid #dedee1;
+  border-radius: 0.55rem;
+  color: #111;
+  display: flex;
+  font-size: 1.05rem;
+  justify-content: space-between;
+  padding: 0.75rem 0.9rem;
+}
+
+.chatRowBtn svg {
+  color: #8253ea;
+}
+
+.startConversationBtn {
+  align-items: center;
+  border: 1px solid #8253ea;
+  border-radius: 0.55rem;
+  color: #8253ea;
+  display: flex;
+  font-size: 1.1rem;
+  font-weight: 600;
+  gap: 0.6rem;
+  justify-content: center;
+  padding: 0.75rem 0.9rem;
+}
+
+.chatConversationView {
+  background: #ededed;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  height: 100%;
+}
+
+.conversationHeader {
+  align-items: center;
+  background: linear-gradient(90deg, #814ee2, #9159ef);
+  color: #fff;
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.75rem;
+}
+
+.conversationBackBtn {
+  align-items: center;
+  display: inline-flex;
+  position: relative;
+}
+
+.conversationTeamBadge {
+  align-items: center;
+  background: #c9e476;
+  border-radius: 999px;
+  color: #844de8;
+  display: inline-flex;
+  font-weight: 800;
+  height: 2.25rem;
+  justify-content: center;
+  width: 2.25rem;
+}
+
+.conversationHeader p {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.conversationMenuBtn {
+  margin-left: auto;
+}
+
+.conversationBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  overflow-y: auto;
+  padding: 0.75rem;
+}
+
+.sessionMessage {
+  align-self: flex-end;
+  background: #8253ea;
+  border-radius: 1rem;
+  color: #fff;
+  max-width: 80%;
+  padding: 0.55rem 0.7rem;
+}
+
+.conversationInputBar {
+  align-items: center;
+  background: #f5f5f5;
+  border-top: 1px solid #dedede;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: auto 1fr auto;
+  padding: 0.55rem 0.75rem;
+}
+
+.conversationInputBar input {
+  background: transparent;
+  border: 0;
+  color: #2f3140;
+  font-size: 1rem;
+}
+
+.conversationInputBar input:focus {
+  outline: none;
+}
+
+.conversationInputBar button {
+  color: #7f52e7;
+}
+
+@media (max-width: 640px) {
+  .chatToggle {
+    bottom: 1rem;
+    left: 1rem;
+  }
+
+  .chatModal {
+    bottom: 5.1rem;
+    height: calc(100vh - 6.3rem);
+    left: 0.5rem;
+    width: calc(100vw - 1rem);
+  }
+}
+
+.mainContent {
+  padding-top: 7rem;
+}
+
+.pricingSection {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 2rem 1.5rem 4rem;
+}
+
+.pricingGrid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  margin-top: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .pricingGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pricingCard {
+  background: #d6d0e2;
+  border: 1px solid #9f7ddd;
+  border-radius: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.pricingCard.isPopular {
+  background: #35136d;
+  color: #fff;
+}
+
+.pricingCard .popularBadge {
+  background: linear-gradient(90deg, #7d4fd6, #9761f1);
+  border-radius: 0.7rem;
+  margin: -1.25rem -1.25rem 0;
+  transform: translateY(-50%);
+  padding: 0.75rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.pricingCard h3 {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.pricingCard .priceLine {
+  align-items: baseline;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pricingCard .priceLine span:first-child {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.pricingCard ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.pricingCard li {
+  align-items: center;
+  display: flex;
+  gap: 0.6rem;
+  list-style: none;
+}
+
+.pricingCard button {
+  margin-top: auto;
 }
